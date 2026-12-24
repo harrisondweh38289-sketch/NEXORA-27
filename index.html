@@ -39,6 +39,9 @@ button.alt{background:transparent;color:white;border:1px solid #424861}
 .install-actions{display:flex;gap:8px;flex-wrap:wrap}
 .install-actions button{margin-top:8px}
 .profile-name{font-size:clamp(28px,6vw,44px);margin:8px 0}
+.message-card{background:#1b2038;border:1px solid #343951;border-radius:14px;padding:15px;margin:12px 0}
+.message-card small{color:#adb3ca}
+.message-actions{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -55,6 +58,12 @@ button.alt{background:transparent;color:white;border:1px solid #424861}
   <p class="status" id="publicProfileStatus"></p>
   <p class="muted">You are viewing a public NEXORA 27 profile.</p>
   <button id="publicCreateOwn">Create your own profile</button>
+  <div id="publicMessageBox" hidden>
+    <h3>Send a private message</h3>
+    <p class="muted">Sign in and complete your own profile before sending a message.</p>
+    <label>Your message</label><textarea id="privateMessageText" maxlength="1000" placeholder="Write a private message..."></textarea>
+    <button id="sendPrivateMessage">Send message</button><p id="privateMessageStatus" class="status"></p>
+  </div>
 </section>
 
 <section class="panel sharecard" id="sharedWish" hidden>
@@ -79,6 +88,8 @@ button.alt{background:transparent;color:white;border:1px solid #424861}
 <button id="saveProfile">Save profile</button><p id="profileStatus" class="status"></p>
 <div id="myProfileLinkBox" hidden><p class="gold">Your personal profile link</p><p id="myProfileLink" class="shareurl"></p><button id="copyProfileLink">Copy profile link</button><button class="alt" id="shareProfileLink">Share profile</button></div>
 </section>
+
+<section class="panel" id="inbox" hidden><h2>Your private inbox</h2><p class="muted">Messages sent to you and your replies appear here. Only the people in a conversation can read it.</p><button class="alt" id="refreshInbox">Refresh inbox</button><p id="inboxStatus" class="status"></p><div id="inboxMessages"></div></section>
 
 <section class="panel" id="wishForm"><h2>Send a New Year wish</h2><p class="muted">Sign in to save wishes to your account.</p>
 <label>Recipient name</label><input id="recipient" maxlength="80">
@@ -112,20 +123,33 @@ function profileUrl(username){const url=new URL(location.href);url.search='';url
 function showSharedWish(){const q=new URLSearchParams(location.search),from=q.get('from'),to=q.get('to'),message=q.get('message');if(!from&&!to&&!message)return;$('sharedWish').hidden=false;$('sharedFrom').textContent=from?'From: '+from:'';$('sharedTo').textContent=to?'To: '+to:'';$('sharedMessage').textContent=message||'You have received a New Year wish.';$('makeOwnWish').onclick=()=>{location.href=location.pathname+'#wishForm'}}
 showSharedWish();
 
+let viewedProfile=null;
 async function loadPublicProfile(){
  const username=new URLSearchParams(location.search).get('u');
  if(!username)return;
  $('publicProfile').hidden=false;
  $('publicProfileStatus').textContent='Loading profile...';
- const {data,error}=await db.from('profiles').select('display_name,username,bio').eq('username',username.toLowerCase()).maybeSingle();
+ const {data,error}=await db.from('profiles').select('id,display_name,username,bio').eq('username',username.toLowerCase()).maybeSingle();
  if(error){$('publicDisplayName').textContent='Profile unavailable';$('publicProfileStatus').textContent='We could not load this profile. Please try again later.';return}
  if(!data){$('publicDisplayName').textContent='Profile not found';$('publicProfileStatus').textContent='This username does not have a public profile yet.';return}
+ viewedProfile=data; $('publicMessageBox').hidden=false;
  $('publicDisplayName').textContent=data.display_name||data.username;
  $('publicUsername').textContent='@'+data.username;
  $('publicBio').textContent=data.bio||'This member has not added a bio yet.';
  $('publicProfileStatus').textContent='';
 }
 $('publicCreateOwn').onclick=()=>{location.href=location.pathname+'#profile'};
+$('sendPrivateMessage').onclick=async()=>{
+ const u=await userNow(); if(!u){say('privateMessageStatus','Please sign in first, then complete your profile.');return}
+ if(!viewedProfile){say('privateMessageStatus','This profile is not available.');return}
+ const {data:ownProfile,error:profileError}=await db.from('profiles').select('id,username,display_name,bio').eq('id',u.id).maybeSingle();
+ if(profileError){say('privateMessageStatus',profileError.message);return}
+ if(!ownProfile||!ownProfile.username||!ownProfile.display_name){say('privateMessageStatus','Complete and save your profile before sending a private message.');$('profile').hidden=false;$('profile').scrollIntoView({behavior:'smooth'});return}
+ const message=$('privateMessageText').value.trim(); if(!message){say('privateMessageStatus','Write your message first.');return}
+ if(viewedProfile.id===u.id){say('privateMessageStatus','You cannot send a message to your own profile.');return}
+ const {error}=await db.from('messages').insert({sender_id:u.id,recipient_id:viewedProfile.id,message});
+ say('privateMessageStatus',error?error.message:'Your private message has been sent.'); if(!error){$('privateMessageText').value='';}
+};
 
 const end=new Date('2027-01-01T00:00:00');
 function clock(){let n=Math.max(0,end-Date.now()),d=Math.floor(n/86400000);n%=86400000;let h=Math.floor(n/3600000);n%=3600000;let m=Math.floor(n/60000),s=Math.floor(n%60000/1000);$('d').textContent=d;$('h').textContent=h;$('m').textContent=m;$('s').textContent=s}
@@ -145,11 +169,11 @@ async function loadProfile(){
  let {data,error}=await db.from('profiles').select('display_name,username,bio').eq('id',u.id).maybeSingle();
  if(error){say('profileStatus','Profile lookup: '+error.message);return}
  if(data){$('displayName').value=data.display_name||'';$('username').value=data.username||'';$('bio').value=data.bio||'';updateMyProfileLink(data.username)}
- await loadWishes()
+ $('inbox').hidden=false; await loadInbox(); await loadWishes()
 }
 $('signup').onclick=async()=>{let email=$('email').value.trim(),password=$('password').value;if(!email||password.length<6){say('authStatus','Enter an email and a password with at least 6 characters.');return}let {data,error}=await db.auth.signUp({email,password});if(error){say('authStatus',error.message);return}say('authStatus',data.session?'Account created and signed in. Save your profile below.':'Account created. Check your email to confirm, then sign in.');if(data.session)await loadProfile()};
 $('login').onclick=async()=>{let {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});say('authStatus',error?error.message:'Signed in successfully.');if(!error)await loadProfile()};
-$('logout').onclick=async()=>{let {error}=await db.auth.signOut();say('authStatus',error?error.message:'Signed out.');$('profile').hidden=true;$('myProfileLinkBox').hidden=true};
+$('logout').onclick=async()=>{let {error}=await db.auth.signOut();say('authStatus',error?error.message:'Signed out.');$('profile').hidden=true;$('inbox').hidden=true;$('myProfileLinkBox').hidden=true};
 $('saveProfile').onclick=async()=>{
  let u=await userNow();if(!u){say('profileStatus','Sign in first.');return}
  const username=$('username').value.trim().toLowerCase();
@@ -173,6 +197,36 @@ $('saveWish').onclick=async()=>{
   $('message').value='';$('recipient').value='';await loadWishes()
  }
 };
+
+async function loadInbox(){
+ const u=await userNow(); if(!u){$('inbox').hidden=true;return}
+ $('inbox').hidden=false; say('inboxStatus','Loading your messages...');
+ const {data:messages,error}=await db.from('messages').select('id,sender_id,recipient_id,message,created_at,is_read').or(`sender_id.eq.${u.id},recipient_id.eq.${u.id}`).order('created_at',{ascending:false}).limit(50);
+ if(error){say('inboxStatus','Inbox error: '+error.message);$('inboxMessages').innerHTML='';return}
+ if(!messages||messages.length===0){say('inboxStatus','Your inbox is empty. When someone sends you a private message, it will appear here.');$('inboxMessages').innerHTML='';return}
+ const ids=[...new Set(messages.flatMap(m=>[m.sender_id,m.recipient_id]))];
+ const {data:people}=await db.from('profiles').select('id,display_name,username').in('id',ids);
+ const names={};(people||[]).forEach(p=>names[p.id]=p.display_name||p.username||'NEXORA member');
+ const unread=messages.filter(m=>m.recipient_id===u.id&&!m.is_read).map(m=>m.id);
+ if(unread.length){await db.from('messages').update({is_read:true}).in('id',unread)}
+ $('inboxMessages').innerHTML=messages.map(m=>{
+  const incoming=m.recipient_id===u.id,other=incoming?m.sender_id:m.recipient_id;
+  const who=incoming?'From: '+(names[m.sender_id]||'NEXORA member'):'To: '+(names[m.recipient_id]||'NEXORA member');
+  const date=m.created_at?new Date(m.created_at).toLocaleString():'';
+  return `<article class="message-card"><small>${safeText(who)} · ${safeText(date)}</small><p class="sharemsg">${safeText(m.message)}</p>${incoming?`<label>Reply</label><textarea id="reply-${m.id}" maxlength="1000" placeholder="Write your reply..."></textarea><div class="message-actions"><button data-reply="${m.id}" data-recipient="${other}">Send reply</button></div>`:'<small>Sent message</small>'}</article>`;
+ }).join('');
+ say('inboxStatus',`${messages.length} recent message${messages.length===1?'':'s'}.`);
+}
+$('refreshInbox').onclick=loadInbox;
+$('inboxMessages').addEventListener('click',async event=>{
+ const button=event.target.closest('button[data-reply]');if(!button)return;
+ const u=await userNow();if(!u){say('inboxStatus','Sign in again to reply.');return}
+ const message=$('reply-'+button.dataset.reply).value.trim();if(!message){say('inboxStatus','Write your reply first.');return}
+ button.disabled=true;const {error}=await db.from('messages').insert({sender_id:u.id,recipient_id:button.dataset.recipient,message});
+ if(error){say('inboxStatus','Could not send reply: '+error.message);button.disabled=false;return}
+ say('inboxStatus','Reply sent.');await loadInbox();
+});
+
 async function loadWishes(){
  let u=await userNow();if(!u)return;
  let {data,error}=await db.from('wishes').select('recipient_name,message,is_public,created_at').eq('sender_id',u.id).order('created_at',{ascending:false}).limit(10);
@@ -181,7 +235,4 @@ async function loadWishes(){
 }
 db.auth.onAuthStateChange(()=>setTimeout(loadProfile,0));
 loadProfile();
-loadPublicProfile();
-</script>
-</body>
-</html>
+loadPublicPr
