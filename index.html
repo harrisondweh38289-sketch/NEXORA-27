@@ -234,8 +234,7 @@ async function loadWishes(){
  $('wishes').innerHTML='<h3>Your recent wishes</h3>'+(data||[]).map(w=>'<p class="muted"><b>'+safeText(w.recipient_name||'New Year wish')+'</b><br>'+safeText(w.message)+'<br><small>'+(w.is_public?'Public':'Private')+'</small></p>').join('')
 }
 db.auth.onAuthStateChange(()=>setTimeout(loadProfile,0));
-loadProfile();
-  loadPublicProfile();
+loadPublicProfile();
 </script>
 </body>
 </html>
