@@ -1,106 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090b18" />
-  <title>NEXORA 27 — Your story continues</title>
-  <style>
-    :root{--bg:#090b18;--panel:#12162a;--muted:#a8aec7;--gold:#f5ca78;--white:#f8f7f2;--line:rgba(255,255,255,.12)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#22234a 0%,#0b0d1c 48%,#070811 100%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}.brand{font-weight:900;letter-spacing:2px}.brand span{color:var(--gold)}.nav a:last-child{border:1px solid var(--line);padding:10px 15px;border-radius:30px;font-size:13px}
-    .hero{text-align:center;padding:76px 0 62px}.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:11px;font-weight:800}.hero h1{font-size:clamp(54px,12vw,112px);line-height:.95;letter-spacing:-6px;margin:22px 0 16px}.hero h1 span{color:var(--gold)}.sub{color:var(--muted);font-size:clamp(15px,2.5vw,19px);max-width:570px;margin:0 auto;line-height:1.7}.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:620px;margin:42px auto 28px}.time{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:18px;padding:18px 8px;backdrop-filter:blur(8px)}.time strong{display:block;font-size:clamp(28px,6vw,44px);color:var(--gold);font-variant-numeric:tabular-nums}.time small{color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase}.btn{display:inline-block;background:var(--gold);color:#171321;padding:14px 22px;border-radius:30px;font-weight:800;border:0;cursor:pointer}.btn.secondary{background:transparent;color:var(--white);border:1px solid var(--line);margin-left:8px}.section{padding:55px 0}.section h2{text-align:center;font-size:clamp(28px,5vw,42px);margin:0 0 10px}.section-intro{text-align:center;color:var(--muted);margin:0 auto 30px;max-width:560px;line-height:1.6}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:20px;padding:23px}.card .emoji{font-size:26px}.card h3{margin:13px 0 8px}.card p{color:var(--muted);line-height:1.6;font-size:14px;margin:0}.formbox{max-width:650px;margin:auto;background:rgba(18,22,42,.9);border:1px solid var(--line);border-radius:22px;padding:25px}.formbox label{display:block;font-size:13px;color:var(--muted);margin:15px 0 7px}.formbox input,.formbox textarea{width:100%;padding:13px 14px;background:#090c1b;border:1px solid var(--line);border-radius:11px;color:white;font:inherit}.formbox textarea{min-height:100px;resize:vertical}.formbox button{margin-top:17px;width:100%}.preview{display:none;margin-top:18px;padding:18px;border:1px solid rgba(245,202,120,.4);border-radius:14px;background:rgba(245,202,120,.07);line-height:1.6}.preview.show{display:block}.preview a{color:var(--gold);word-break:break-all}.foot{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:12px}
-    @media(max-width:700px){.hero{padding:55px 0 45px}.hero h1{letter-spacing:-3px}.cards{grid-template-columns:1fr}.countdown{gap:7px}.time{padding:14px 4px}.time small{letter-spacing:1px;font-size:9px}.btn.secondary{margin:10px 0 0}}
-  </style>
-</head>
-<body>
-  <header class="wrap nav">
-    <div class="brand">NEXORA <span>27</span></div>
-    <a href="#wishes">Create your wish ↗</a>
-  </header>
-
-  <main>
-    <section class="wrap hero">
-      <div class="eyebrow">The countdown to a new chapter</div>
-      <h1>HELLO <span>2027</span></h1>
-      <p class="sub">A new year. A new chapter. Your story continues. Celebrate the moments behind you and make room for everything ahead.</p>
-      <div class="countdown" aria-label="Countdown to January 1, 2027">
-        <div class="time"><strong id="days">00</strong><small>Days</small></div>
-        <div class="time"><strong id="hours">00</strong><small>Hours</small></div>
-        <div class="time"><strong id="minutes">00</strong><small>Minutes</small></div>
-        <div class="time"><strong id="seconds">00</strong><small>Seconds</small></div>
-      </div>
-      <a class="btn" href="#wishes">Make a New Year wish</a>
-      <a class="btn secondary" href="#about">Explore NEXORA</a>
-    </section>
-
-    <section class="wrap section" id="about">
-      <h2>Make the next chapter yours.</h2>
-      <p class="section-intro">NEXORA 27 is a place to share hope, celebrate fresh beginnings, and send a little encouragement to someone you care about.</p>
-      <div class="cards">
-        <article class="card"><div class="emoji">💌</div><h3>Share a wish</h3><p>Write a personal New Year message and create a link you can share with friends and family.</p></article>
-        <article class="card"><div class="emoji">✨</div><h3>Set your intentions</h3><p>Think about what you want to learn, build, experience, and achieve in 2027.</p></article>
-        <article class="card"><div class="emoji">🌍</div><h3>Celebrate together</h3><p>Bring people together across Liberia and beyond with messages of hope and new beginnings.</p></article>
-      </div>
-    </section>
-
-    <section class="wrap section" id="wishes">
-      <h2>Create your New Year wish</h2>
-      <p class="section-intro">Make a message that sounds like you. You can copy its share link and send it to someone.</p>
-      <div class="formbox">
-        <form id="wishForm">
-          <label for="name">Your name</label>
-          <input id="name" maxlength="60" placeholder="Enter your name" required />
-          <label for="to">Who is this wish for?</label>
-          <input id="to" maxlength="60" placeholder="A friend, family member, or everyone" />
-          <label for="message">Your message</label>
-          <textarea id="message" maxlength="500" placeholder="Wishing you a year filled with peace, growth, and beautiful opportunities..." required></textarea>
-          <button class="btn" type="submit">Create my share link</button>
-        </form>
-        <div class="preview" id="preview" aria-live="polite"></div>
-      </div>
-    </section>
-  </main>
-  <footer class="foot"><div class="wrap">NEXORA 27 · A new year. A new chapter. Your story continues.</div></footer>
-
-  <script>
-    const target = new Date('2027-01-01T00:00:00');
-    const pad = n => String(n).padStart(2,'0');
-    function tick(){
-      let diff = Math.max(0, target.getTime() - Date.now());
-      const d = Math.floor(diff/86400000); diff%=86400000;
-      const h = Math.floor(diff/3600000); diff%=3600000;
-      const m = Math.floor(diff/60000); const s = Math.floor((diff%60000)/1000);
-      document.getElementById('days').textContent=pad(d);
-      document.getElementById('hours').textContent=pad(h);
-      document.getElementById('minutes').textContent=pad(m);
-      document.getElementById('seconds').textContent=pad(s);
-      if(target.getTime()<=Date.now()) document.querySelector('.eyebrow').textContent='Welcome to 2027 — your next chapter starts now';
-    }
-    tick(); setInterval(tick,1000);
-    document.getElementById('wishForm').addEventListener('submit', async e=>{
-      e.preventDefault();
-      const name=document.getElementById('name').value.trim();
-      const to=document.getElementById('to').value.trim();
-      const message=document.getElementById('message').value.trim();
-      const params=new URLSearchParams({from:name,to,message});
-      const url=location.origin+location.pathname+'?'+params.toString();
-      const box=document.getElementById('preview');
-      box.innerHTML='<strong>Your wish is ready, '+escapeHtml(name)+'!</strong><p>'+escapeHtml(to ? 'For '+to+':' : 'Your message:')+' '+escapeHtml(message)+'</p><p><a href="'+url.replace(/&/g,'&amp;')+'">'+escapeHtml(url)+'</a></p><button class="btn" id="copyLink" type="button">Copy share link</button>';
-      box.classList.add('show');
-      document.getElementById('copyLink').addEventListener('click',async()=>{
-        try{await navigator.clipboard.writeText(url);document.getElementById('copyLink').textContent='Copied!';}
-        catch{document.getElementById('copyLink').textContent='Copy not available — select the link above';}
-      });
-    });
-    function escapeHtml(v){return v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-    const q=new URLSearchParams(location.search);
-    if(q.has('message')){
-      const box=document.getElementById('preview');
-      box.innerHTML='<strong>A New Year wish for you ✨</strong><p>'+escapeHtml(q.get('to')||'')+'</p><p>'+escapeHtml(q.get('message')||'')+'</p><small>From '+escapeHtml(q.get('from')||'Someone')+' · NEXORA 27</small>';
-      box.classList.add('show');
-      document.getElementById('wishes').scrollIntoView({behavior:'smooth'});
-    }
-  </script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEXORA 27</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090b18;color:#f8f7f2;font-family:system-ui,sans-serif}.wrap{max-width:900px;width:92%;margin:auto}.hero{text-align:center;padding:55px 0}.gold{color:#f3cb80}h1{font-size:clamp(48px,10vw,90px);margin:15px 0}.muted{color:#adb3ca;line-height:1.6}.panel{background:#151a30;border:1px solid #343951;border-radius:18px;padding:22px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}label{display:block;color:#adb3ca;font-size:13px;margin:12px 0 6px}input,textarea{width:100%;padding:12px;border:1px solid #424861;border-radius:9px;background:#090d1d;color:white;font:inherit}textarea{min-height:90px}button{padding:12px 18px;border:0;border-radius:25px;background:#f3cb80;color:#171321;font-weight:700;margin:12px 7px 0 0}button.alt{background:transparent;color:white;border:1px solid #424861}.status{color:#f3cb80;white-space:pre-wrap;font-size:14px}.count{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.count div{padding:14px 20px;background:#171b31;border:1px solid #343951;border-radius:12px}.count b{display:block;font-size:30px;color:#f3cb80}.foot{text-align:center;padding:30px;color:#adb3ca}
+</style></head><body>
+<header class="wrap" style="padding:20px 0;font-weight:900;letter-spacing:2px">NEXORA <span class="gold">27</span></header>
+<main class="wrap">
+<section class="hero"><div class="gold">THE COUNTDOWN TO A NEW CHAPTER</div><h1>HELLO <span class="gold">2027</span></h1><p class="muted">A new year. A new chapter. Your story continues.</p>
+<div class="count"><div><b id="d">00</b>Days</div><div><b id="h">00</b>Hours</div><div><b id="m">00</b>Minutes</div><div><b id="s">00</b>Seconds</div></div></section>
+<section class="panel"><h2>Create an account or sign in</h2><p class="muted">Use an email address you can access. If email confirmation is enabled, check your inbox after registering.</p>
+<label>Email</label><input id="email" type="email" autocomplete="email"><label>Password (at least 6 characters)</label><input id="password" type="password" autocomplete="current-password">
+<button id="signup">Create account</button><button class="alt" id="login">Sign in</button><button class="alt" id="logout">Sign out</button><p id="authStatus" class="status"></p></section>
+<section class="panel" id="profile" hidden><h2>Your profile</h2><p id="account" class="muted"></p><label>Display name</label><input id="displayName" maxlength="60"><label>Username</label><input id="username" maxlength="30"><label>Bio</label><textarea id="bio" maxlength="250"></textarea><button id="saveProfile">Save profile</button><p id="profileStatus" class="status"></p></section>
+<section class="panel"><h2>Send a New Year wish</h2><p class="muted">Sign in to save wishes to your account.</p><label>Recipient name</label><input id="recipient" maxlength="80"><label>Your message</label><textarea id="message" maxlength="500"></textarea><label><input id="isPublic" type="checkbox" style="width:auto"> Make this wish public</label><button id="saveWish">Save wish</button><p id="wishStatus" class="status"></p><div id="wishes"></div></section>
+</main><footer class="foot">NEXORA 27 · A new year. A new chapter. Your story continues.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://iercweuaavjtrluaiuhl.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_4Mxuo9_BHB2ft6tQ7xLI3g_1Dp-LGiU';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+function say(id,msg){$(id).textContent=msg}
+const end=new Date('2027-01-01T00:00:00');
+function clock(){let n=Math.max(0,end-Date.now()),d=Math.floor(n/86400000);n%=86400000;let h=Math.floor(n/3600000);n%=3600000;let m=Math.floor(n/60000),s=Math.floor(n%60000/1000);$('d').textContent=d;$('h').textContent=h;$('m').textContent=m;$('s').textContent=s}
+clock();setInterval(clock,1000);
+async function userNow(){return (await db.auth.getUser()).data.user}
+async function loadProfile(){let u=await userNow();if(!u){$('profile').hidden=true;return}$('profile').hidden=false;$('account').textContent='Signed in as '+u.email;let {data,error}=await db.from('profiles').select('display_name,username,bio').eq('id',u.id).maybeSingle();if(error){say('profileStatus','Profile lookup: '+error.message);return}if(data){$('displayName').value=data.display_name||'';$('username').value=data.username||'';$('bio').value=data.bio||''}await loadWishes()}
+$('signup').onclick=async()=>{let email=$('email').value.trim(),password=$('password').value;if(!email||password.length<6){say('authStatus','Enter an email and a password with at least 6 characters.');return}let {data,error}=await db.auth.signUp({email,password});if(error){say('authStatus',error.message);return}say('authStatus',data.session?'Account created and signed in. Save your profile below.':'Account created. Check your email to confirm, then sign in.');if(data.session)await loadProfile()};
+$('login').onclick=async()=>{let {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});say('authStatus',error?error.message:'Signed in successfully.');if(!error)await loadProfile()};
+$('logout').onclick=async()=>{let {error}=await db.auth.signOut();say('authStatus',error?error.message:'Signed out.');$('profile').hidden=true};
+$('saveProfile').onclick=async()=>{let u=await userNow();if(!u){say('profileStatus','Sign in first.');return}let row={id:u.id,display_name:$('displayName').value.trim()||u.email,username:$('username').value.trim().toLowerCase()||null,bio:$('bio').value.trim()};let {error}=await db.from('profiles').upsert(row,{onConflict:'id'});say('profileStatus',error?error.message:'Profile saved.')};
+$('saveWish').onclick=async()=>{let u=await userNow();if(!u){say('wishStatus','Create an account or sign in first.');return}let message=$('message').value.trim();if(!message){say('wishStatus','Write your wish first.');return}let {error}=await db.from('wishes').insert({sender_id:u.id,recipient_name:$('recipient').value.trim()||null,message,is_public:$('isPublic').checked});say('wishStatus',error?error.message:'Your wish has been saved.');if(!error){$('message').value='';$('recipient').value='';await loadWishes()}};
+async function loadWishes(){let u=await userNow();if(!u)return;let {data,error}=await db.from('wishes').select('recipient_name,message,is_public,created_at').eq('sender_id',u.id).order('created_at',{ascending:false}).limit(10);if(error){$('wishes').textContent='';return}$('wishes').innerHTML='<h3>Your recent wishes</h3>'+(data||[]).map(w=>'<p class="muted"><b>'+(w.recipient_name||'New Year wish')+'</b><br>'+w.message+'<br><small>'+(w.is_public?'Public':'Private')+'</small></p>').join('')}
+db.auth.onAuthStateChange(()=>setTimeout(loadProfile,0));loadProfile();
+</script></body></html>
