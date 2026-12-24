@@ -1,21 +1,95 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b18"><meta name="description" content="NEXORA 27 — A new year. A new chapter. Your story continues."><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NEXORA 27"><title>NEXORA 27</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18">
+<meta name="description" content="NEXORA 27 — A new year. A new chapter. Your story continues.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NEXORA 27">
+<title>NEXORA 27</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#090b18;color:#f8f7f2;font-family:system-ui,sans-serif}.wrap{max-width:900px;width:92%;margin:auto}.hero{text-align:center;padding:55px 0}.gold{color:#f3cb80}h1{font-size:clamp(48px,10vw,90px);margin:15px 0}.muted{color:#adb3ca;line-height:1.6}.panel{background:#151a30;border:1px solid #343951;border-radius:18px;padding:22px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}label{display:block;color:#adb3ca;font-size:13px;margin:12px 0 6px}input,textarea{width:100%;padding:12px;border:1px solid #424861;border-radius:9px;background:#090d1d;color:white;font:inherit}textarea{min-height:90px}button{padding:12px 18px;border:0;border-radius:25px;background:#f3cb80;color:#171321;font-weight:700;margin:12px 7px 0 0}button.alt{background:transparent;color:white;border:1px solid #424861}.status{color:#f3cb80;white-space:pre-wrap;font-size:14px}.count{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.count div{padding:14px 20px;background:#171b31;border:1px solid #343951;border-radius:12px}.count b{display:block;font-size:30px;color:#f3cb80}.foot{text-align:center;padding:30px;color:#adb3ca}.sharecard{background:#1b2038;border:1px solid #d5ad68;border-radius:18px;padding:22px;margin:22px 0}.sharemsg{font-size:20px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.shareurl{font-size:12px;overflow-wrap:anywhere;color:#adb3ca}.notice{background:#252b45;border:1px solid #f3cb80;border-radius:14px;padding:14px 16px;margin:16px 0}.notice[hidden]{display:none}.notice strong{color:#f3cb80}.install-actions{display:flex;gap:8px;flex-wrap:wrap}.install-actions button{margin-top:8px}
-</style></head><body>
+*{box-sizing:border-box}
+body{margin:0;background:#090b18;color:#f8f7f2;font-family:system-ui,sans-serif}
+.wrap{max-width:900px;width:92%;margin:auto}
+.hero{text-align:center;padding:55px 0}
+.gold{color:#f3cb80}
+h1{font-size:clamp(48px,10vw,90px);margin:15px 0}
+.muted{color:#adb3ca;line-height:1.6}
+.panel{background:#151a30;border:1px solid #343951;border-radius:18px;padding:22px;margin:18px 0}
+label{display:block;color:#adb3ca;font-size:13px;margin:12px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid #424861;border-radius:9px;background:#090d1d;color:white;font:inherit}
+textarea{min-height:90px}
+button{padding:12px 18px;border:0;border-radius:25px;background:#f3cb80;color:#171321;font-weight:700;margin:12px 7px 0 0}
+button.alt{background:transparent;color:white;border:1px solid #424861}
+.status{color:#f3cb80;white-space:pre-wrap;font-size:14px}
+.count{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.count div{padding:14px 20px;background:#171b31;border:1px solid #343951;border-radius:12px}
+.count b{display:block;font-size:30px;color:#f3cb80}
+.foot{text-align:center;padding:30px;color:#adb3ca}
+.sharecard{background:#1b2038;border:1px solid #d5ad68;border-radius:18px;padding:22px;margin:22px 0}
+.sharemsg{font-size:20px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.shareurl{font-size:12px;overflow-wrap:anywhere;color:#adb3ca}
+.notice{background:#252b45;border:1px solid #f3cb80;border-radius:14px;padding:14px 16px;margin:16px 0}
+.notice[hidden],.panel[hidden]{display:none}
+.notice strong{color:#f3cb80}
+.install-actions{display:flex;gap:8px;flex-wrap:wrap}
+.install-actions button{margin-top:8px}
+.profile-name{font-size:clamp(28px,6vw,44px);margin:8px 0}
+</style>
+</head>
+<body>
 <header class="wrap" style="padding:20px 0;font-weight:900;letter-spacing:2px">NEXORA <span class="gold">27</span></header>
 <main class="wrap">
 <section class="notice" id="installNotice"><strong>Install NEXORA 27</strong><p class="muted">Add NEXORA 27 to your phone for an app-like experience.</p><div class="install-actions"><button id="installApp">Install NEXORA 27</button><button class="alt" id="dismissInstall">Maybe later</button></div></section>
 <section class="notice" id="updateNotice" hidden><strong>A NEXORA 27 update is ready</strong><p class="muted">A new version is available. Refresh to use the latest version.</p><button id="refreshApp">Update now</button></section>
-<section class="panel sharecard" id="sharedWish" hidden><div class="gold">A NEW YEAR MESSAGE FOR YOU</div><h2 id="sharedHeading">Someone sent you a wish</h2><p class="muted" id="sharedFrom"></p><p class="sharemsg" id="sharedMessage"></p><p class="muted" id="sharedTo"></p><button id="makeOwnWish">Create your own wish</button></section>
+
+<section class="panel sharecard" id="publicProfile" hidden>
+  <div class="gold">NEXORA 27 MEMBER PROFILE</div>
+  <h2 class="profile-name" id="publicDisplayName">Member profile</h2>
+  <p class="muted" id="publicUsername"></p>
+  <p class="sharemsg" id="publicBio"></p>
+  <p class="status" id="publicProfileStatus"></p>
+  <p class="muted">You are viewing a public NEXORA 27 profile.</p>
+  <button id="publicCreateOwn">Create your own profile</button>
+</section>
+
+<section class="panel sharecard" id="sharedWish" hidden>
+  <div class="gold">A NEW YEAR MESSAGE FOR YOU</div><h2 id="sharedHeading">Someone sent you a wish</h2>
+  <p class="muted" id="sharedFrom"></p><p class="sharemsg" id="sharedMessage"></p><p class="muted" id="sharedTo"></p>
+  <button id="makeOwnWish">Create your own wish</button>
+</section>
+
 <section class="hero"><div class="gold">THE COUNTDOWN TO A NEW CHAPTER</div><h1>HELLO <span class="gold">2027</span></h1><p class="muted">A new year. A new chapter. Your story continues.</p>
 <div class="count"><div><b id="d">00</b>Days</div><div><b id="h">00</b>Hours</div><div><b id="m">00</b>Minutes</div><div><b id="s">00</b>Seconds</div></div></section>
+
 <section class="panel"><h2>Create an account or sign in</h2><p class="muted">Use an email address you can access. If email confirmation is enabled, check your inbox after registering.</p>
-<label>Email</label><input id="email" type="email" autocomplete="email"><label>Password (at least 6 characters)</label><input id="password" type="password" autocomplete="current-password">
+<label>Email</label><input id="email" type="email" autocomplete="email">
+<label>Password (at least 6 characters)</label><input id="password" type="password" autocomplete="current-password">
 <button id="signup">Create account</button><button class="alt" id="login">Sign in</button><button class="alt" id="logout">Sign out</button><p id="authStatus" class="status"></p></section>
-<section class="panel" id="profile" hidden><h2>Your profile</h2><p id="account" class="muted"></p><label>Display name</label><input id="displayName" maxlength="60"><label>Username</label><input id="username" maxlength="30"><label>Bio</label><textarea id="bio" maxlength="250"></textarea><button id="saveProfile">Save profile</button><p id="profileStatus" class="status"></p></section>
-<section class="panel" id="wishForm"><h2>Send a New Year wish</h2><p class="muted">Sign in to save wishes to your account.</p><label>Recipient name</label><input id="recipient" maxlength="80"><label>Your message</label><textarea id="message" maxlength="500"></textarea><label><input id="isPublic" type="checkbox" style="width:auto"> Make this wish public</label><button id="saveWish">Save wish</button><p id="wishStatus" class="status"></p><div id="shareResult" hidden><p class="status">Your personal sharing link is ready:</p><p id="shareUrl" class="shareurl"></p><button id="copyShare">Copy link</button><button class="alt" id="nativeShare">Share</button></div><div id="wishes"></div></section>
-</main><footer class="foot">NEXORA 27 · A new year. A new chapter. Your story continues.<br><br><strong>Designed &amp; Developed by Harrison T. Dweh</strong><br><small>Founder &amp; Developer of NEXORA 27</small></footer>
+
+<section class="panel" id="profile" hidden><h2>Your profile</h2><p id="account" class="muted"></p>
+<label>Display name</label><input id="displayName" maxlength="60">
+<label>Username</label><input id="username" maxlength="30" autocomplete="username">
+<p class="muted">Use lowercase letters, numbers, and underscores only.</p>
+<label>Bio</label><textarea id="bio" maxlength="250"></textarea>
+<button id="saveProfile">Save profile</button><p id="profileStatus" class="status"></p>
+<div id="myProfileLinkBox" hidden><p class="gold">Your personal profile link</p><p id="myProfileLink" class="shareurl"></p><button id="copyProfileLink">Copy profile link</button><button class="alt" id="shareProfileLink">Share profile</button></div>
+</section>
+
+<section class="panel" id="wishForm"><h2>Send a New Year wish</h2><p class="muted">Sign in to save wishes to your account.</p>
+<label>Recipient name</label><input id="recipient" maxlength="80">
+<label>Your message</label><textarea id="message" maxlength="500"></textarea>
+<label><input id="isPublic" type="checkbox" style="width:auto"> Make this wish public</label>
+<button id="saveWish">Save wish</button><p id="wishStatus" class="status"></p>
+<div id="shareResult" hidden><p class="status">Your personal wish link is ready:</p><p id="shareUrl" class="shareurl"></p><button id="copyShare">Copy link</button><button class="alt" id="nativeShare">Share</button></div><div id="wishes"></div>
+</section>
+</main>
+<footer class="foot">NEXORA 27 · A new year. A new chapter. Your story continues.<br><br><strong>Designed &amp; Developed by Harrison T. Dweh</strong><br><small>Founder &amp; Developer of NEXORA 27</small></footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://iercweuaavjtrluaiuhl.supabase.co';
@@ -23,27 +97,91 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_4Mxuo9_BHB2ft6tQ7xLI3g_1Dp-LGiU';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 function say(id,msg){$(id).textContent=msg}
-// Install prompt and website update handling
-let installPrompt=null, waitingWorker=null;
+
+// PWA installation and update handling
+let installPrompt=null,waitingWorker=null;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;$('installNotice').hidden=false});
-$('installApp').onclick=async()=>{if(!installPrompt){say('authStatus','Use your browser menu and choose Install app or Add to Home screen.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installNotice').hidden=true};
-$('dismissInstall').onclick=()=>{$('installNotice').hidden=true};
+$('installApp').onclick=async()=>{if(!installPrompt){say('authStatus','Open your browser menu and choose Install app or Add to Home screen.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installNotice').hidden=true};
+$('dismissInstall').onclick=()=>$('installNotice').hidden=true;
 $('refreshApp').onclick=()=>{if(waitingWorker)waitingWorker.postMessage({type:'SKIP_WAITING'});else location.reload()};
 if('serviceWorker' in navigator){window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js');if(reg.waiting){waitingWorker=reg.waiting;$('updateNotice').hidden=false}reg.addEventListener('updatefound',()=>{const worker=reg.installing;if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller){waitingWorker=worker;$('updateNotice').hidden=false}})});navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload())}catch(error){console.log('App update setup unavailable:',error)}})}
-function safeText(value){return String(value??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]))}
+
+function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function makeShareUrl(from,to,message){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('from',from);url.searchParams.set('to',to);url.searchParams.set('message',message);return url.toString()}
-function showSharedWish(){const q=new URLSearchParams(location.search),from=q.get('from'),to=q.get('to'),message=q.get('message');if(!from&&!to&&!message)return;$('sharedWish').hidden=false;$('sharedFrom').textContent=from?'From: '+from:'';$('sharedTo').textContent=to?'To: '+to:'';$('sharedMessage').textContent=message||'You have received a New Year wish.';$('makeOwnWish').onclick=()=>{location.href=location.pathname+'#wishForm'};}
+function profileUrl(username){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('u',username);return url.toString()}
+function showSharedWish(){const q=new URLSearchParams(location.search),from=q.get('from'),to=q.get('to'),message=q.get('message');if(!from&&!to&&!message)return;$('sharedWish').hidden=false;$('sharedFrom').textContent=from?'From: '+from:'';$('sharedTo').textContent=to?'To: '+to:'';$('sharedMessage').textContent=message||'You have received a New Year wish.';$('makeOwnWish').onclick=()=>{location.href=location.pathname+'#wishForm'}}
 showSharedWish();
+
+async function loadPublicProfile(){
+ const username=new URLSearchParams(location.search).get('u');
+ if(!username)return;
+ $('publicProfile').hidden=false;
+ $('publicProfileStatus').textContent='Loading profile...';
+ const {data,error}=await db.from('profiles').select('display_name,username,bio').eq('username',username.toLowerCase()).maybeSingle();
+ if(error){$('publicDisplayName').textContent='Profile unavailable';$('publicProfileStatus').textContent='We could not load this profile. Please try again later.';return}
+ if(!data){$('publicDisplayName').textContent='Profile not found';$('publicProfileStatus').textContent='This username does not have a public profile yet.';return}
+ $('publicDisplayName').textContent=data.display_name||data.username;
+ $('publicUsername').textContent='@'+data.username;
+ $('publicBio').textContent=data.bio||'This member has not added a bio yet.';
+ $('publicProfileStatus').textContent='';
+}
+$('publicCreateOwn').onclick=()=>{location.href=location.pathname+'#profile'};
+
 const end=new Date('2027-01-01T00:00:00');
 function clock(){let n=Math.max(0,end-Date.now()),d=Math.floor(n/86400000);n%=86400000;let h=Math.floor(n/3600000);n%=3600000;let m=Math.floor(n/60000),s=Math.floor(n%60000/1000);$('d').textContent=d;$('h').textContent=h;$('m').textContent=m;$('s').textContent=s}
 clock();setInterval(clock,1000);
+
 async function userNow(){return (await db.auth.getUser()).data.user}
-async function loadProfile(){let u=await userNow();if(!u){$('profile').hidden=true;return}$('profile').hidden=false;$('account').textContent='Signed in as '+u.email;let {data,error}=await db.from('profiles').select('display_name,username,bio').eq('id',u.id).maybeSingle();if(error){say('profileStatus','Profile lookup: '+error.message);return}if(data){$('displayName').value=data.display_name||'';$('username').value=data.username||'';$('bio').value=data.bio||''}await loadWishes()}
+function updateMyProfileLink(username){
+ if(!username){$('myProfileLinkBox').hidden=true;return}
+ const link=profileUrl(username);$('myProfileLink').textContent=link;$('myProfileLinkBox').hidden=false;
+ $('copyProfileLink').onclick=async()=>{try{await navigator.clipboard.writeText(link);say('profileStatus','Profile link copied!')}catch(e){say('profileStatus','Copy the link shown above.')}}
+ $('shareProfileLink').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'My NEXORA 27 profile',url:link})}catch(e){}}else{try{await navigator.clipboard.writeText(link);say('profileStatus','Profile link copied!')}catch(e){say('profileStatus','Copy the link shown above.')}}}
+}
+async function loadProfile(){
+ let u=await userNow();
+ if(!u){$('profile').hidden=true;return}
+ $('profile').hidden=false;$('account').textContent='Signed in as '+u.email;
+ let {data,error}=await db.from('profiles').select('display_name,username,bio').eq('id',u.id).maybeSingle();
+ if(error){say('profileStatus','Profile lookup: '+error.message);return}
+ if(data){$('displayName').value=data.display_name||'';$('username').value=data.username||'';$('bio').value=data.bio||'';updateMyProfileLink(data.username)}
+ await loadWishes()
+}
 $('signup').onclick=async()=>{let email=$('email').value.trim(),password=$('password').value;if(!email||password.length<6){say('authStatus','Enter an email and a password with at least 6 characters.');return}let {data,error}=await db.auth.signUp({email,password});if(error){say('authStatus',error.message);return}say('authStatus',data.session?'Account created and signed in. Save your profile below.':'Account created. Check your email to confirm, then sign in.');if(data.session)await loadProfile()};
 $('login').onclick=async()=>{let {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});say('authStatus',error?error.message:'Signed in successfully.');if(!error)await loadProfile()};
-$('logout').onclick=async()=>{let {error}=await db.auth.signOut();say('authStatus',error?error.message:'Signed out.');$('profile').hidden=true};
-$('saveProfile').onclick=async()=>{let u=await userNow();if(!u){say('profileStatus','Sign in first.');return}let row={id:u.id,display_name:$('displayName').value.trim()||u.email,username:$('username').value.trim().toLowerCase()||null,bio:$('bio').value.trim()};let {error}=await db.from('profiles').upsert(row,{onConflict:'id'});say('profileStatus',error?error.message:'Profile saved.')};
-$('saveWish').onclick=async()=>{let u=await userNow();if(!u){say('wishStatus','Create an account or sign in first.');return}let message=$('message').value.trim(),to=$('recipient').value.trim();if(!message){say('wishStatus','Write your wish first.');return}let {error}=await db.from('wishes').insert({sender_id:u.id,recipient_name:to||null,message,is_public:$('isPublic').checked});say('wishStatus',error?error.message:'Your wish has been saved.');if(!error){let from=$('displayName').value.trim()||u.email||'A friend';let link=makeShareUrl(from,to,message);$('shareUrl').textContent=link;$('shareResult').hidden=false;$('copyShare').onclick=async()=>{try{await navigator.clipboard.writeText(link);say('wishStatus','Link copied. Share it with your friends!')}catch(e){say('wishStatus','Copy this link from the box above.')}};$('nativeShare').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'NEXORA 27 New Year wish',text:'I sent you a New Year wish!',url:link})}catch(e){}}else{try{await navigator.clipboard.writeText(link);say('wishStatus','Link copied.')}catch(e){say('wishStatus','Copy this link from the box above.')}}};$('message').value='';$('recipient').value='';await loadWishes()}};
-async function loadWishes(){let u=await userNow();if(!u)return;let {data,error}=await db.from('wishes').select('recipient_name,message,is_public,created_at').eq('sender_id',u.id).order('created_at',{ascending:false}).limit(10);if(error){$('wishes').textContent='';return}$('wishes').innerHTML='<h3>Your recent wishes</h3>'+(data||[]).map(w=>'<p class="muted"><b>'+safeText(w.recipient_name||'New Year wish')+'</b><br>'+safeText(w.message)+'<br><small>'+(w.is_public?'Public':'Private')+'</small></p>').join('')}
-db.auth.onAuthStateChange(()=>setTimeout(loadProfile,0));loadProfile();
-</script></body></html>
+$('logout').onclick=async()=>{let {error}=await db.auth.signOut();say('authStatus',error?error.message:'Signed out.');$('profile').hidden=true;$('myProfileLinkBox').hidden=true};
+$('saveProfile').onclick=async()=>{
+ let u=await userNow();if(!u){say('profileStatus','Sign in first.');return}
+ const username=$('username').value.trim().toLowerCase();
+ if(!/^[a-z0-9_]{3,30}$/.test(username)){say('profileStatus','Username must be 3–30 characters and use only lowercase letters, numbers, or underscores.');return}
+ let row={id:u.id,display_name:$('displayName').value.trim()||u.email,username,bio:$('bio').value.trim()};
+ let {error}=await db.from('profiles').upsert(row,{onConflict:'id'});
+ if(error){say('profileStatus',error.message);return}
+ say('profileStatus','Profile saved. Your personal link is ready.');updateMyProfileLink(username)
+};
+$('saveWish').onclick=async()=>{
+ let u=await userNow();if(!u){say('wishStatus','Create an account or sign in first.');return}
+ let message=$('message').value.trim(),to=$('recipient').value.trim();
+ if(!message){say('wishStatus','Write your wish first.');return}
+ let {error}=await db.from('wishes').insert({sender_id:u.id,recipient_name:to||null,message,is_public:$('isPublic').checked});
+ say('wishStatus',error?error.message:'Your wish has been saved.');
+ if(!error){
+  let from=$('displayName').value.trim()||u.email||'A friend',link=makeShareUrl(from,to,message);
+  $('shareUrl').textContent=link;$('shareResult').hidden=false;
+  $('copyShare').onclick=async()=>{try{await navigator.clipboard.writeText(link);say('wishStatus','Link copied. Share it with your friends!')}catch(e){say('wishStatus','Copy this link from the box above.')}};
+  $('nativeShare').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'NEXORA 27 New Year wish',text:'I sent you a New Year wish!',url:link})}catch(e){}}else{try{await navigator.clipboard.writeText(link);say('wishStatus','Link copied.')}catch(e){say('wishStatus','Copy this link from the box above.')}}};
+  $('message').value='';$('recipient').value='';await loadWishes()
+ }
+};
+async function loadWishes(){
+ let u=await userNow();if(!u)return;
+ let {data,error}=await db.from('wishes').select('recipient_name,message,is_public,created_at').eq('sender_id',u.id).order('created_at',{ascending:false}).limit(10);
+ if(error){$('wishes').textContent='';return}
+ $('wishes').innerHTML='<h3>Your recent wishes</h3>'+(data||[]).map(w=>'<p class="muted"><b>'+safeText(w.recipient_name||'New Year wish')+'</b><br>'+safeText(w.message)+'<br><small>'+(w.is_public?'Public':'Private')+'</small></p>').join('')
+}
+db.auth.onAuthStateChange(()=>setTimeout(loadProfile,0));
+loadProfile();
+loadPublicProfile();
+</script>
+</body>
+</html>
