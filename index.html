@@ -21,6 +21,8 @@
 const SUPABASE_URL='https://iercweuaavjtrluaiuhl.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_4Mxuo9_BHB2ft6tQ7xLI3g_1Dp-LGiU';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+function say(id,msg){$(id).textContent=msg}
 // Install prompt and website update handling
 let installPrompt=null, waitingWorker=null;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;$('installNotice').hidden=false});
@@ -28,8 +30,6 @@ $('installApp').onclick=async()=>{if(!installPrompt){say('authStatus','Use your 
 $('dismissInstall').onclick=()=>{$('installNotice').hidden=true};
 $('refreshApp').onclick=()=>{if(waitingWorker)waitingWorker.postMessage({type:'SKIP_WAITING'});else location.reload()};
 if('serviceWorker' in navigator){window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js');if(reg.waiting){waitingWorker=reg.waiting;$('updateNotice').hidden=false}reg.addEventListener('updatefound',()=>{const worker=reg.installing;if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller){waitingWorker=worker;$('updateNotice').hidden=false}})});navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload())}catch(error){console.log('App update setup unavailable:',error)}})}
-const $=id=>document.getElementById(id);
-function say(id,msg){$(id).textContent=msg}
 function safeText(value){return String(value??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]))}
 function makeShareUrl(from,to,message){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('from',from);url.searchParams.set('to',to);url.searchParams.set('message',message);return url.toString()}
 function showSharedWish(){const q=new URLSearchParams(location.search),from=q.get('from'),to=q.get('to'),message=q.get('message');if(!from&&!to&&!message)return;$('sharedWish').hidden=false;$('sharedFrom').textContent=from?'From: '+from:'';$('sharedTo').textContent=to?'To: '+to:'';$('sharedMessage').textContent=message||'You have received a New Year wish.';$('makeOwnWish').onclick=()=>{location.href=location.pathname+'#wishForm'};}
